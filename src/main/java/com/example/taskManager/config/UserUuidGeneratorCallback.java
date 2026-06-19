@@ -10,11 +10,11 @@ public class UserUuidGeneratorCallback implements BeforeConvertCallback<User> {
 
     @Override
     public User onBeforeConvert(User user, String collection) {
-        // Если ID еще нет — это создание нового документа
+
         if (user.getId() == null) {
             user.setId(UUID.randomUUID());
         }
-        // Если ID уже есть — это обновление существующего, ничего не меняем
+
         return user;
     }
 }
