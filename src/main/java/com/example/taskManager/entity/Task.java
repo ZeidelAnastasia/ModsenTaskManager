@@ -37,7 +37,8 @@ public class Task {
 
     private LocalDateTime createdAt;
 
-    private List<String> tags;
+    @DBRef
+    private List<Tag> tags;
 
     @DBRef
     private User assigneeID;

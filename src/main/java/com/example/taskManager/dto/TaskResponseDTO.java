@@ -1,5 +1,6 @@
 package com.example.taskManager.dto;
 
+import com.example.taskManager.entity.Tag;
 import com.example.taskManager.entity.User;
 import com.example.taskManager.entity.enums.TaskPriority;
 import com.example.taskManager.entity.enums.TaskStatus;
@@ -15,7 +16,7 @@ public record TaskResponseDTO(
         TaskStatus status,
         LocalDateTime dueDate,
         LocalDateTime createdAt,
-        List<String> tags,
+        List<Tag> tags,
         TaskPriority priority,
         User assigneeId
 ) {
