@@ -4,3 +4,6 @@ spring:
       uri: mongodb://admin:admin@localhost:27017/hotel_booking?authSource=admin
       representation:
         uuid: standard
+jwt:
+  secret: 1234567890123456789012345678901234567890123456789012345678901234
+  expiration: 10800000
