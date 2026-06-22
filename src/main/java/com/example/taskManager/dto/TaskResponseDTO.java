@@ -18,6 +18,6 @@ public record TaskResponseDTO(
         LocalDateTime createdAt,
         List<Tag> tags,
         TaskPriority priority,
-        User assigneeId
+        User assignee
 ) {
 }

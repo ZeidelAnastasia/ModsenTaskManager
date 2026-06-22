@@ -22,7 +22,7 @@ public class Project {
     private String name;
 
     @DBRef
-    private User ownerId;
+    private User owner;
 
     private ProjectStatus status;
 

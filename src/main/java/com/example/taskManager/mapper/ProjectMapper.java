@@ -12,7 +12,7 @@ public interface ProjectMapper {
     ProjectResponseDTO toDto(Project project);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "ownerId", ignore = true)
+    @Mapping(target = "owner", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     Project toEntity(ProjectRequestDTO dto);
 }

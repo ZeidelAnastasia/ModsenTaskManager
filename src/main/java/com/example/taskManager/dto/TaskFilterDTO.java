@@ -6,13 +6,17 @@ import com.example.taskManager.entity.enums.TaskStatus;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public record TaskFilterRequest(
-        TaskStatus status,
+public record TaskFilterDTO(
         String projectId,
+        TaskStatus status,
         LocalDateTime dueDateFrom,
         LocalDateTime dueDateTo,
         String title,
-        List<String> tags,
-        TaskPriority priority
+        List<String> tagsName,
+        TaskPriority priority,
+        String sortBy,
+        String direction,
+        int page,
+        int size
 ) {
 }

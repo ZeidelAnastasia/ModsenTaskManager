@@ -41,5 +41,5 @@ public class Task {
     private List<Tag> tags;
 
     @DBRef
-    private User assigneeID;
+    private User assignee;
 }

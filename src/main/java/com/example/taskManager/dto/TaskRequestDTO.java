@@ -30,6 +30,6 @@ public record TaskRequestDTO(
         @NotNull
         TaskPriority priority,
 
-        User assigneeId
+        User assignee
 ) {
 }

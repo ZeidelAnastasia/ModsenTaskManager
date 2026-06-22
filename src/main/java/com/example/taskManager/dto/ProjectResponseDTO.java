@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 public record ProjectResponseDTO(
         String id,
         String name,
-        User ownerId,
+        User owner,
         ProjectStatus status,
         LocalDateTime createdAt
 ) {
