@@ -123,6 +123,7 @@ public class ProjectService {
     private void validateOwner(Project project) {
 
         if (!project.getOwner()
+                .getId()
                 .equals(securityUtils.getCurrentUserId())) {
 
             throw new AccessDeniedException("You are not owner of this project");

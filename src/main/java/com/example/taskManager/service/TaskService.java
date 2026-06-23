@@ -37,6 +37,7 @@ public class TaskService {
     private final ProjectRepository projectRepository;
     private final TagRepository tagRepository;
     private final TaskMapper taskMapper;
+    private final PermissionService permissionService;
 
     private final MongoTemplate mongoTemplate;
 
@@ -48,7 +49,7 @@ public class TaskService {
 
         Project project = getProject(projectId);
 
-        validateOwner(project);
+        permissionService.validateOwner(project);
 
         Task task = taskMapper.toEntity(dto);
 
@@ -65,7 +66,7 @@ public class TaskService {
 
         Project project = getProject(task.getProjectId());
 
-        validateOwner(project);
+        permissionService.validateOwner(project);
 
         task.setTitle(dto.title());
         task.setDescription(dto.description());
@@ -85,7 +86,7 @@ public class TaskService {
 
         Project project = getProject(task.getProjectId());
 
-        validateOwner(project);
+        permissionService.validateOwner(project);
 
         taskRepository.delete(task);
     }
@@ -99,17 +100,7 @@ public class TaskService {
 
         Task task = getTask(taskId);
 
-        UUID currentUser = securityUtils.getCurrentUserId();
-
-        boolean isOwner = getProject(task.getProjectId())
-                .getOwner()
-                .getId()
-                .equals(currentUser);
-
-        boolean isAssignee = task.getAssignee() != null &&
-                task.getAssignee().getId().equals(currentUser);
-
-        if (!isOwner && !isAssignee)
+        if (!permissionService.isOwner(task) && !permissionService.isAssignee(task))
             throw new AccessDeniedException("You cannot change task status");
 
         task.setStatus(status);
@@ -182,19 +173,5 @@ public class TaskService {
                         ));
     }
 
-    private void validateOwner(
-            Project project
-    ) {
 
-        if (!project.getOwner()
-                .getId()
-                .equals(
-                        securityUtils.getCurrentUserId()
-                )) {
-
-            throw new AccessDeniedException(
-                    "You are not owner of this project"
-            );
-        }
-    }
 }
