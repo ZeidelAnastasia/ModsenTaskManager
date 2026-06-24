@@ -7,6 +7,9 @@ import com.example.taskManager.entity.Project;
 import com.example.taskManager.entity.Tag;
 import com.example.taskManager.entity.Task;
 import com.example.taskManager.entity.enums.TaskStatus;
+import com.example.taskManager.event.TaskCreatedEvent;
+import com.example.taskManager.event.TaskDeletedEvent;
+import com.example.taskManager.event.TaskStatusChangedEvent;
 import com.example.taskManager.exception.AccessDeniedException;
 import com.example.taskManager.exception.ResourceNotFoundException;
 import com.example.taskManager.mapper.TaskMapper;
@@ -17,6 +20,7 @@ import com.example.taskManager.repository.TaskRepository;
 import com.example.taskManager.security.SecurityUtils;
 import com.example.taskManager.taskWeight.TaskWeightCalculator;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -38,12 +42,10 @@ public class TaskService {
     private final TagRepository tagRepository;
     private final TaskMapper taskMapper;
     private final PermissionService permissionService;
-
     private final MongoTemplate mongoTemplate;
-
-    private final SecurityUtils securityUtils;
-
     private final TaskWeightCalculator taskWeightCalculator;
+    private final ApplicationEventPublisher eventPublisher;
+    private final SecurityUtils securityUtils;
 
     public TaskResponseDTO create(String projectId, TaskRequestDTO dto) {
 
@@ -57,6 +59,9 @@ public class TaskService {
         task.setCreatedAt(LocalDateTime.now());
 
         taskRepository.save(task);
+
+        eventPublisher.publishEvent(new TaskCreatedEvent(task));
+
         return taskMapper.toDto(task);
     }
 
@@ -88,6 +93,11 @@ public class TaskService {
 
         permissionService.validateOwner(project);
 
+        eventPublisher.publishEvent(new TaskDeletedEvent(
+                taskId,
+                task.getTitle()
+        ));
+
         taskRepository.delete(task);
     }
 
@@ -106,6 +116,13 @@ public class TaskService {
         task.setStatus(status);
 
         taskRepository.save(task);
+
+        eventPublisher.publishEvent(new TaskStatusChangedEvent(
+                taskId,
+                status,
+                securityUtils.getCurrentUserId().toString()
+        ));
+
         return taskMapper.toDto(task);
     }
 
