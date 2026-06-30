@@ -10,6 +10,7 @@ import com.example.taskManager.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -21,6 +22,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
+    @Transactional
     public AuthResponseDTO register(AuthRequestDTO dto) {
 
         if(userRepository.existsByEmail(dto.email()))
@@ -39,6 +41,7 @@ public class AuthService {
         return new AuthResponseDTO(token);
     }
 
+    @Transactional
     public AuthResponseDTO login(AuthRequestDTO dto) {
 
         User user = userRepository.findByEmail(dto.email())

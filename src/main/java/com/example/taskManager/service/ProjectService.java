@@ -20,6 +20,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -36,6 +37,7 @@ public class ProjectService {
     private final MongoTemplate mongoTemplate;
     private final UserRepository userRepository;
 
+    @Transactional
     public ProjectResponseDTO create(ProjectRequestDTO dto) {
 
         Project project = projectMapper.toEntity(dto);
@@ -53,6 +55,7 @@ public class ProjectService {
         return projectMapper.toDto(project);
     }
 
+    @Transactional(readOnly = true)
     public ProjectResponseDTO getById(String id) {
 
         Project project = findProject(id);
@@ -60,6 +63,7 @@ public class ProjectService {
         return projectMapper.toDto(project);
     }
 
+    @Transactional
     public ProjectResponseDTO update(String id, ProjectRequestDTO dto) {
 
         Project project = findProject(id);
@@ -74,6 +78,7 @@ public class ProjectService {
         return projectMapper.toDto(project);
     }
 
+    @Transactional
     public void delete(String id) {
 
         Project project = findProject(id);
@@ -114,6 +119,7 @@ public class ProjectService {
         );
     }
 
+    @Transactional(readOnly = true)
     private Project findProject(String id) {
 
         return projectRepository.findById(id)

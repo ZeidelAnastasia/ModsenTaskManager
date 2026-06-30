@@ -28,6 +28,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -47,6 +48,7 @@ public class TaskService {
     private final ApplicationEventPublisher eventPublisher;
     private final SecurityUtils securityUtils;
 
+    @Transactional
     public TaskResponseDTO create(String projectId, TaskRequestDTO dto) {
 
         Project project = getProject(projectId);
@@ -65,6 +67,7 @@ public class TaskService {
         return taskMapper.toDto(task);
     }
 
+    @Transactional
     public TaskResponseDTO update(String taskId, TaskRequestDTO dto) {
 
         Task task = getTask(taskId);
@@ -85,6 +88,7 @@ public class TaskService {
         return taskMapper.toDto(task);
     }
 
+    @Transactional
     public void delete(String taskId) {
 
         Task task = getTask(taskId);
@@ -101,11 +105,13 @@ public class TaskService {
         taskRepository.delete(task);
     }
 
+    @Transactional(readOnly = true)
     public TaskResponseDTO getById(String taskId) {
 
         return taskMapper.toDto(getTask(taskId));
     }
 
+    @Transactional
     public TaskResponseDTO changeStatus(String taskId, TaskStatus status) {
 
         Task task = getTask(taskId);
@@ -126,6 +132,7 @@ public class TaskService {
         return taskMapper.toDto(task);
     }
 
+    @Transactional(readOnly = true)
     public Page<TaskResponseDTO> getTasks(TaskFilterDTO filter) {
 
         List<Tag> tags = tagRepository.findByNameIn(filter.tagsName());
