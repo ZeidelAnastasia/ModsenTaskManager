@@ -1,4 +1,4 @@
-package com.example.taskManager.event;
+package com.example.taskManager.service.event;
 
 public record TaskDeletedEvent(
         String taskId,

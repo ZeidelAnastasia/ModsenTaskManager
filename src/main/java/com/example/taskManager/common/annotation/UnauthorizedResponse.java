@@ -1,4 +1,4 @@
-package com.example.taskManager.annotation;
+package com.example.taskManager.common.annotation;
 
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

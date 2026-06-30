@@ -1,4 +1,4 @@
-package com.example.taskManager.event;
+package com.example.taskManager.service.event;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;

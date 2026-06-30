@@ -1,8 +1,9 @@
 package com.example.taskManager.controller.api;
 
-import com.example.taskManager.annotation.CommonErrorResponses;
-import com.example.taskManager.annotation.SuccessResponse;
-import com.example.taskManager.annotation.UnauthorizedResponse;
+import com.example.taskManager.common.annotation.CommonErrorResponses;
+import com.example.taskManager.common.annotation.SuccessResponse;
+import com.example.taskManager.common.annotation.UnauthorizedResponse;
+import com.example.taskManager.dto.TaskFilterDTO;
 import com.example.taskManager.dto.TaskRequestDTO;
 import com.example.taskManager.dto.TaskResponseDTO;
 import com.example.taskManager.entity.enums.TaskPriority;
@@ -16,6 +17,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -37,7 +39,7 @@ public interface TaskApi {
     )
     @SuccessResponse
     @PostMapping("/project/{projectId}")
-    TaskResponseDTO create(
+    ResponseEntity<TaskResponseDTO> create(
             @Parameter(
                     description = "Project ID to associate the task with",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -64,7 +66,7 @@ public interface TaskApi {
     )
     @SuccessResponse
     @PutMapping("/{taskId}")
-    TaskResponseDTO update(
+    ResponseEntity<TaskResponseDTO> update(
             @Parameter(
                     description = "Task ID to update",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -95,7 +97,7 @@ public interface TaskApi {
             content = @Content
     )
     @DeleteMapping("/{taskId}")
-    void delete(
+    ResponseEntity<Void> delete(
             @Parameter(
                     description = "Task ID to delete",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -110,7 +112,7 @@ public interface TaskApi {
     )
     @SuccessResponse
     @GetMapping("/{taskId}")
-    TaskResponseDTO getById(
+    ResponseEntity<TaskResponseDTO> getById(
             @Parameter(
                     description = "Task ID to retrieve",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -125,7 +127,7 @@ public interface TaskApi {
     )
     @SuccessResponse
     @PatchMapping("/{taskId}/status")
-    TaskResponseDTO changeStatus(
+    ResponseEntity<TaskResponseDTO> changeStatus(
             @Parameter(
                     description = "Task ID to update status for",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -145,103 +147,15 @@ public interface TaskApi {
 
     @Operation(
             summary = "Get paginated list of tasks",
-            description = "Retrieves a paginated list of tasks with multiple filter options.")
+            description = "Retrieves a paginated list of tasks with multiple filter options."
+    )
     @SuccessResponse
     @GetMapping
-    Page<TaskResponseDTO> getTasks(
-            @Parameter(
-                    description = "Filter by project ID",
-                    example = "684bc123a7b4c8d2f8f2e5a1"
-            )
-            @RequestParam(required = false)
-            String projectId,
+    ResponseEntity<Page<TaskResponseDTO>> getTasks(
 
-            @Parameter(
-                    description = "Filter by task status",
-                    schema = @Schema(
-                            allowableValues = {"TO_DO", "IN_PROGRESS", "DONE"}
-                    )
-            )
-            @RequestParam(required = false)
-            TaskStatus status,
-
-            @Parameter(
-                    description = "Filter by due date from (inclusive)",
-                    example = "2026-01-01",
-                    schema = @Schema(format = "date")
-            )
-            @RequestParam(required = false)
-            LocalDate dueDateFrom,
-
-            @Parameter(
-                    description = "Filter by due date to (inclusive)",
-                    example = "2026-03-31",
-                    schema = @Schema(format = "date")
-            )
-            @RequestParam(required = false)
-            LocalDate dueDateTo,
-
-            @Parameter(
-                    description = "Filter by title (partial match, case-insensitive)",
-                    example = "Implement authentication"
-            )
-            @RequestParam(required = false)
-            String title,
-
-            @Parameter(
-                    description = "Filter by tags (list of tag names)",
-                    example = "backend",
-                    schema = @Schema(type = "array")
-            )
-            @RequestParam(required = false)
-            List<String> tagsName,
-
-            @Parameter(
-                    description = "Filter by task priority",
-                    schema = @Schema(
-                            allowableValues = {"LOW", "MEDIUM", "HIGH"}
-                    )
-            )
-            @RequestParam(required = false)
-            TaskPriority priority,
-
-            @Parameter(
-                    description = "Field to sort by",
-                    example = "createdAt",
-                    schema = @Schema(
-                            allowableValues = {"createdAt", "dueDate", "title", "priority", "status"}
-                    )
-            )
-            @RequestParam(defaultValue = "createdAt")
-            String sortBy,
-
-            @Parameter(
-                    description = "Sort direction",
-                    example = "DESC",
-                    schema = @Schema(
-                            allowableValues = {"ASC", "DESC"}
-                    )
-            )
-            @RequestParam(defaultValue = "DESC")
-            String direction,
-
-            @Parameter(
-                    description = "Page number (0-based)",
-                    example = "0"
-            )
-            @RequestParam(defaultValue = "0")
-            int page,
-
-            @Parameter(
-                    description = "Number of items per page",
-                    example = "10",
-                    schema = @Schema(
-                            minimum = "1",
-                            maximum = "100"
-                    )
-            )
-            @RequestParam(defaultValue = "10")
-            int size
+            @Parameter(description = "Task filter parameters")
+            @ModelAttribute
+            TaskFilterDTO filter
     );
 
     @Operation(
@@ -249,7 +163,7 @@ public interface TaskApi {
             description = "Calculates the weight/importance score of a task based on multiple factors")
     @SuccessResponse
     @GetMapping("/{taskId}/weight")
-    Integer calculateWeight(
+    ResponseEntity<Integer> calculateWeight(
             @Parameter(
                     description = "Task ID to calculate weight for",
                     example = "684bc123a7b4c8d2f8f2e5a1",

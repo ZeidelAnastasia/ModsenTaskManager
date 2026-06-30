@@ -1,8 +1,8 @@
 package com.example.taskManager.controller.api;
 
-import com.example.taskManager.annotation.CommonErrorResponses;
-import com.example.taskManager.annotation.SuccessResponse;
-import com.example.taskManager.annotation.UnauthorizedResponse;
+import com.example.taskManager.common.annotation.CommonErrorResponses;
+import com.example.taskManager.common.annotation.SuccessResponse;
+import com.example.taskManager.common.annotation.UnauthorizedResponse;
 import com.example.taskManager.dto.AuthRequestDTO;
 import com.example.taskManager.dto.AuthResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -35,7 +36,7 @@ public interface AuthApi {
     })
     @SuccessResponse
     @PostMapping("/register")
-    AuthResponseDTO register(
+    ResponseEntity<AuthResponseDTO> register(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     description = "User registration credentials",
                     required = true,
@@ -55,7 +56,7 @@ public interface AuthApi {
     @SuccessResponse
     @UnauthorizedResponse
     @PostMapping("/login")
-    AuthResponseDTO login(
+    ResponseEntity<AuthResponseDTO> login(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     description = "User login credentials",
                     required = true,

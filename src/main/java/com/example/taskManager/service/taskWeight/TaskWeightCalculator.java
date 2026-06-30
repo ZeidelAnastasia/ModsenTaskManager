@@ -1,4 +1,4 @@
-package com.example.taskManager.taskWeight;
+package com.example.taskManager.service.taskWeight;
 
 import com.example.taskManager.entity.Task;
 import lombok.RequiredArgsConstructor;

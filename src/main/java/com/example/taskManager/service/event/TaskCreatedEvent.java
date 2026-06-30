@@ -1,4 +1,4 @@
-package com.example.taskManager.event;
+package com.example.taskManager.service.event;
 
 import com.example.taskManager.entity.Task;
 

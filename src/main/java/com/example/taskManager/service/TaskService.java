@@ -7,18 +7,18 @@ import com.example.taskManager.entity.Project;
 import com.example.taskManager.entity.Tag;
 import com.example.taskManager.entity.Task;
 import com.example.taskManager.entity.enums.TaskStatus;
-import com.example.taskManager.event.TaskCreatedEvent;
-import com.example.taskManager.event.TaskDeletedEvent;
-import com.example.taskManager.event.TaskStatusChangedEvent;
-import com.example.taskManager.exception.AccessDeniedException;
-import com.example.taskManager.exception.ResourceNotFoundException;
+import com.example.taskManager.service.event.TaskCreatedEvent;
+import com.example.taskManager.service.event.TaskDeletedEvent;
+import com.example.taskManager.service.event.TaskStatusChangedEvent;
+import com.example.taskManager.common.exception.AccessDeniedException;
+import com.example.taskManager.common.exception.ResourceNotFoundException;
 import com.example.taskManager.mapper.TaskMapper;
 import com.example.taskManager.query.TaskQueryBuilder;
 import com.example.taskManager.repository.ProjectRepository;
 import com.example.taskManager.repository.TagRepository;
 import com.example.taskManager.repository.TaskRepository;
-import com.example.taskManager.security.SecurityUtils;
-import com.example.taskManager.taskWeight.TaskWeightCalculator;
+import com.example.taskManager.common.security.SecurityUtils;
+import com.example.taskManager.service.taskWeight.TaskWeightCalculator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
@@ -32,7 +32,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor

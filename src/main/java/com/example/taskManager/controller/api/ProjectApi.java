@@ -1,8 +1,8 @@
 package com.example.taskManager.controller.api;
 
-import com.example.taskManager.annotation.CommonErrorResponses;
-import com.example.taskManager.annotation.SuccessResponse;
-import com.example.taskManager.annotation.UnauthorizedResponse;
+import com.example.taskManager.common.annotation.CommonErrorResponses;
+import com.example.taskManager.common.annotation.SuccessResponse;
+import com.example.taskManager.common.annotation.UnauthorizedResponse;
 import com.example.taskManager.dto.ProjectRequestDTO;
 import com.example.taskManager.dto.ProjectResponseDTO;
 import com.example.taskManager.entity.enums.ProjectStatus;
@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(
@@ -34,7 +35,7 @@ public interface ProjectApi {
     )
     @SuccessResponse
     @PostMapping
-    ProjectResponseDTO create(
+    ResponseEntity<ProjectResponseDTO> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     description = "Project data to create",
                     required = true,
@@ -54,7 +55,7 @@ public interface ProjectApi {
     )
     @SuccessResponse
     @PutMapping("/{id}")
-    ProjectResponseDTO update(
+    ResponseEntity<ProjectResponseDTO> update(
             @Parameter(
                     description = "Project ID to update",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -87,7 +88,7 @@ public interface ProjectApi {
             )
     })
     @DeleteMapping("/{id}")
-    void delete(
+    ResponseEntity<Void> delete(
             @Parameter(
                     description = "Project ID to delete",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -102,7 +103,7 @@ public interface ProjectApi {
     )
     @SuccessResponse
     @GetMapping("/{id}")
-    ProjectResponseDTO getById(
+    ResponseEntity<ProjectResponseDTO> getById(
             @Parameter(
                     description = "Project ID to retrieve",
                     example = "684bc123a7b4c8d2f8f2e5a1",
@@ -117,7 +118,7 @@ public interface ProjectApi {
     )
     @SuccessResponse
     @GetMapping
-    Page<ProjectResponseDTO> getProjects(
+    ResponseEntity<Page<ProjectResponseDTO>> getProjects(
             @Parameter(
                     description = "Filter projects by name (partial match)",
                     example = "Task"

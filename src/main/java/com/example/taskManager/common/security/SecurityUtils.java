@@ -1,4 +1,4 @@
-package com.example.taskManager.security;
+package com.example.taskManager.common.security;
 
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;

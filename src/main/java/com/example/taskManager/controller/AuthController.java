@@ -5,6 +5,8 @@ import com.example.taskManager.dto.AuthRequestDTO;
 import com.example.taskManager.dto.AuthResponseDTO;
 import com.example.taskManager.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -14,12 +16,18 @@ public class AuthController implements AuthApi {
     private final AuthService authService;
 
     @Override
-    public AuthResponseDTO register(AuthRequestDTO dto) {
-        return authService.register(dto);
+    public ResponseEntity<AuthResponseDTO> register(AuthRequestDTO dto) {
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(authService.register(dto));
     }
 
     @Override
-    public AuthResponseDTO login(AuthRequestDTO dto) {
-        return authService.login(dto);
+    public ResponseEntity<AuthResponseDTO> login(AuthRequestDTO dto) {
+
+        return ResponseEntity.ok(
+                authService.login(dto)
+        );
     }
 }

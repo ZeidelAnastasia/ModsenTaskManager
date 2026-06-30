@@ -2,14 +2,12 @@ package com.example.taskManager.service;
 
 import com.example.taskManager.entity.Project;
 import com.example.taskManager.entity.Task;
-import com.example.taskManager.exception.AccessDeniedException;
-import com.example.taskManager.exception.ResourceNotFoundException;
+import com.example.taskManager.common.exception.AccessDeniedException;
+import com.example.taskManager.common.exception.ResourceNotFoundException;
 import com.example.taskManager.repository.ProjectRepository;
-import com.example.taskManager.security.SecurityUtils;
+import com.example.taskManager.common.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
-import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor

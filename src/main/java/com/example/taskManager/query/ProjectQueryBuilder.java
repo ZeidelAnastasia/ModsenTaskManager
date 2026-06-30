@@ -35,9 +35,7 @@ public class ProjectQueryBuilder {
             String direction
     ) {
         Query query = buildProjectFilterQuery(name, status);
-
         Sort sort = Sort.by(Sort.Direction.fromString(direction), sortBy);
-
         query.with(sort);
 
         return query;
@@ -52,7 +50,6 @@ public class ProjectQueryBuilder {
             int size
     ) {
         Query query = buildProjectQueryWithSort(name, status, sortBy, direction);
-
         query.with(PageRequest.of(page, size));
 
         return query;

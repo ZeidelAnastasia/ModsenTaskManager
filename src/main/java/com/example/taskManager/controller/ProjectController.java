@@ -8,7 +8,7 @@ import com.example.taskManager.service.ProjectService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -18,28 +18,42 @@ public class ProjectController implements ProjectApi {
     private final ProjectService projectService;
 
     @Override
-    public ProjectResponseDTO create(ProjectRequestDTO dto) {
-        return projectService.create(dto);
+    public ResponseEntity<ProjectResponseDTO> create(ProjectRequestDTO dto) {
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(projectService.create(dto));
     }
 
     @Override
-    public ProjectResponseDTO update(String id, ProjectRequestDTO dto) {
-        return projectService.update(id, dto);
+    public ResponseEntity<ProjectResponseDTO> update(
+            String id,
+            ProjectRequestDTO dto
+    ) {
+
+        return ResponseEntity.ok(
+                projectService.update(id, dto)
+        );
     }
 
-    @ResponseStatus(HttpStatus.NO_CONTENT)
     @Override
-    public void delete(String id) {
+    public ResponseEntity<Void> delete(String id) {
+
         projectService.delete(id);
+
+        return ResponseEntity.noContent().build();
     }
 
     @Override
-    public ProjectResponseDTO getById(String id) {
-        return projectService.getById(id);
+    public ResponseEntity<ProjectResponseDTO> getById(String id) {
+
+        return ResponseEntity.ok(
+                projectService.getById(id)
+        );
     }
 
     @Override
-    public Page<ProjectResponseDTO> getProjects(
+    public ResponseEntity<Page<ProjectResponseDTO>> getProjects(
             String name,
             ProjectStatus status,
             int page,
@@ -47,6 +61,16 @@ public class ProjectController implements ProjectApi {
             String sortBy,
             String direction
     ) {
-        return projectService.getProject(name, status, page, size, sortBy, direction);
+
+        return ResponseEntity.ok(
+                projectService.getProject(
+                        name,
+                        status,
+                        page,
+                        size,
+                        sortBy,
+                        direction
+                )
+        );
     }
 }

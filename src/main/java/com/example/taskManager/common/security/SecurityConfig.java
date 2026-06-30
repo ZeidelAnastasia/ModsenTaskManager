@@ -1,4 +1,4 @@
-package com.example.taskManager.security;
+package com.example.taskManager.common.security;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
